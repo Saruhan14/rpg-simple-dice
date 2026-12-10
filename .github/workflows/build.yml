@@ -15,7 +15,8 @@ jobs:
           gradle-version: 8.7
       - run: gradle assembleDebug
         working-directory: project
+      - run: find project -name "*.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: RPG-Simple-Dice-apk
-          path: project/app/build/outputs/apk/debug/app-det3bug.apk
+          path: project/**/*.apk
